@@ -4,84 +4,37 @@ A REST API for managing products, built with **Node.js** and **Express.js**. It 
 
 ## Features
 
-- Create a product
-- Get a product by ID
-- Get all products
-- Update a product
-- Delete a product
-- Basic input validation and error handling
+- Create, read, update and delete products
+-Starts with one sample product (Rice, id 1)
+-Automatic numeric IDs
+-Checks that names and prices are valid
+-Logs every request in the terminal
+-A root route (/) that confirms the API is running
 
-## Requirements
+## GETTING STARTED 
+You need Node.js 18 or newer.
+- npm install 
+- npm start
 
-- Node.js
-- npm
-
-## Installation and running
-
-1. Clone or download this repository.
-2. Open a terminal in the project folder.
-3. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-4. Start the server:
-
-   ```bash
-   npm start
-   ```
-
-The API runs on `http://localhost:3000` by default. The hosting platform may provide a different port through the `PORT` environment variable.
+The server runs on `http://localhost:3000` open it in a browser to see"API is running"
 
 ## API endpoints
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/products` | Create a product |
-| GET | `/products` | Get all products |
-| GET | `/products/:id` | Get one product by ID |
-| PUT | `/products/:id` | Update a product by ID |
-| DELETE | `/products/:id` | Delete a product by ID |
+| Method | Endpoint | Description |Request body|
+|Get|/|Check that API is running|none|
+| POST | `/products` | Create a product |{"name":"beans","price":4000}
+| GET | `/products` | Get all products |none|
+| GET | `/products/:id` | Get one product|none|
+| PUT | `/products/:id` | Update a product|{"price":8000}|
+| DELETE | `/products/:id` | Delete a product|none|
 
-## Example request: create a product
+## TESTING WITH POWER SHELL
 
-Send a `POST` request to `/products` with a JSON body:
+keep the server running and open a second terminal.The first product you create gets id 2, because Rice already has id 1.
 
-```json
-{
-  "name": "Notebook",
-  "price": 1500,
-  "description": "A ruled notebook"
-}
-```
+Invoke-RestMethod -Method Post -Uri http://localhost:3000/products -ContentType "application/json" -Body '{"name":"Beans","price":3000}'
+Invoke-RestMethod -Uri http://localhost:3000/products
+Invoke-RestMethod -Uri http://localhost:3000/products/2
+Invoke-RestMethod -Method Put -Uri http://localhost:3000/products/2 -ContentType "application/json" -Body '{"price":3500}'
+Invoke-RestMethod -Method Delete -Uri http://localhost:3000/products/2
 
-## Example update request
-
-Send a `PUT` request to `/products/1`:
-
-```json
-{
-  "name": "Updated Notebook",
-  "price": 1800,
-  "description": "A larger ruled notebook"
-}
-```
-
-## Example responses
-
-A successful creation returns HTTP status `201 Created`.
-
-A successful read or update returns HTTP status `200 OK`.
-
-Invalid input returns HTTP status `400 Bad Request`.
-
-A product that does not exist returns HTTP status `404 Not Found`.
-
-## Storage note
-
-Products are stored in an in-memory array. This means all products are cleared whenever the server stops or restarts. This is intentional for this assignment.
-
-## Author
-
-Created as a learning project for a Product CRUD API assignment.
